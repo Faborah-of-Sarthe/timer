@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuteur PWA</title>
+    
+    <!-- PWA Meta tags -->
+    <meta name="description" content="Minuteur moderne avec interface circulaire">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Minuteur">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="icon-192.svg">
+    <link rel="icon" type="image/svg+xml" sizes="512x512" href="icon-512.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <main class="timer-container">
+            <div class="timer-circle" id="timerCircle">
+                <svg class="progress-ring" width="280" height="280" viewBox="0 0 280 280">
+                    <circle class="progress-ring-background" 
+                            cx="140" cy="140" r="110" 
+                            fill="transparent" 
+                            stroke="rgba(255,255,255,0.1)" 
+                            stroke-width="30"/>
+                    <circle class="progress-ring-progress" 
+                            cx="140" cy="140" r="110" 
+                            fill="transparent" 
+                            stroke="rgba(255,255,255,0.9)" 
+                            stroke-width="30"
+                            stroke-linecap="round"/>
+                </svg>
+                
+                <div class="timer-content" id="timerContent">
+                    <button class="play-button" id="playButton">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="time-display" id="timeDisplay" style="display: none;">
+                        <span id="minutes">05</span>
+                        <span class="colon">:</span>
+                        <span id="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="input-group">
+                    <label for="timeInput">Durée (minutes)</label>
+                    <input type="number" 
+                           id="timeInput" 
+                           value="1" 
+                           min="1" 
+                           class="time-input">
+                </div>
+                
+                <button class="reset-button" id="resetButton" style="display: none;">
+                    Arrêter
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

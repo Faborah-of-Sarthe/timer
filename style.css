@@ -1,0 +1,289 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+header h1 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Main container */
+.timer-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* Timer circle */
+.timer-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    transition: all 0.3s ease;
+    overflow: visible;
+}
+
+.progress-ring-background {
+    opacity: 0.1;
+}
+
+.progress-ring-progress {
+    stroke-dasharray: 785.4; /* 2 * π * 125 */
+    stroke-dashoffset: 785.4;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.timer-content {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Play button */
+.play-button {
+    background: white;
+    border: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    color: #667eea;
+    padding-left: 4px; /* Centrer visuellement l'icône play */
+}
+
+.play-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.play-button:active {
+    transform: scale(0.95);
+}
+
+/* Time display */
+.time-display {
+    font-size: 3rem;
+    font-weight: 300;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1;
+}
+
+.time-display .colon {
+    opacity: 1;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-group label {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.time-input {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    text-align: center;
+    width: 120px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.time-input:focus {
+    outline: none;
+    background: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.reset-button {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.reset-button:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+}
+
+
+
+/* Cercle de progression blanc par défaut */
+.progress-ring-progress {
+    filter: drop-shadow(0 0 12px rgba(33, 24, 54, 0.2));
+}
+
+/* Animations */
+.timer-circle.pulse {
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .app {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .timer-circle svg {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .timer-circle .progress-ring circle {
+        cx: 125;
+        cy: 125;
+        r: 90;
+    }
+    
+    .play-button {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .time-display {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .timer-circle svg {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .timer-circle .progress-ring circle {
+        cx: 110;
+        cy: 110;
+        r: 75;
+    }
+    
+    .time-display {
+        font-size: 2rem;
+    }
+}
+
+/* Animations d'entrée */
+.app {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Style pour les navigateurs webkit (iOS Safari) */
+@supports (-webkit-appearance: none) {
+    .time-input {
+        -webkit-appearance: none;
+        -webkit-border-radius: 25px;
+    }
+}

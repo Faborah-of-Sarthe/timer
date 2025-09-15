@@ -1,0 +1,55 @@
+{
+  "name": "Minuteur PWA",
+  "short_name": "Minuteur",
+  "description": "Minuteur moderne avec interface circulaire et design mobile",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Minuteur 5 minutes",
+      "short_name": "5 min",
+      "description": "Démarrer un minuteur de 5 minutes",
+      "url": "/?timer=5",
+      "icons": [
+        {
+          "src": "icon-192.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Minuteur 10 minutes",
+      "short_name": "10 min",
+      "description": "Démarrer un minuteur de 10 minutes",
+      "url": "/?timer=10",
+      "icons": [
+        {
+          "src": "icon-192.svg",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}
